@@ -45,7 +45,7 @@ vo.breakindent = true
 vo.ignorecase = true
 vo.smartcase = true
 
-vo.updatetime = 250
+vo.updatetime = 4000
 vo.timeoutlen = 300
 
 vo.termguicolors = true

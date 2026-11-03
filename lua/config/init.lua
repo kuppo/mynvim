@@ -1,6 +1,6 @@
 require("config.options")
-require("config.autocmds")
 require("config.keybindings")
 require("config.lsp")
+require("config.misc")
 require("config.ui2")
 require("config.lazy")
