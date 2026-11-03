@@ -19,7 +19,7 @@ return {
 
         ---
         CompileFlags:
-          Add: [-Wall, -Werror]
+          Add: [-Wall, -Werror, -Iinclude]
     ]],
       {}
     )
