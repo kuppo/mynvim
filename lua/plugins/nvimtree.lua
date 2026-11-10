@@ -19,12 +19,16 @@ local function my_on_attach(bufnr)
   local del = vim.keymap.del
   del("n", "g?", { buf = bufnr })
   del("n", "<c-]>", { buf = bufnr })
+  del("n", "H", { buf = bufnr })
+  del("n", "I", { buf = bufnr })
 
   set("n", "?", api.tree.toggle_help, opts("Help"))
   set("n", ".", api.tree.change_root_to_node, opts("Set root directory"))
   set("n", "h", api.node.navigate.parent_close, opts("Close directory"))
   set("n", "l", api.node.open.edit, opts("Open or edit"))
   set("n", "<BS>", api.tree.change_root_to_parent, opts("Change root to parent directory"))
+  set("n", "<C-h>", api.filter.dotfiles.toggle, opts("Toggle hidden files"))
+  set("n", "<C-i>", api.filter.git.ignored.toggle, opts("Toggle gitignores"))
 end
 
 return {
