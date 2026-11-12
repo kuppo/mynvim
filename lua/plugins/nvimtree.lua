@@ -27,8 +27,8 @@ local function my_on_attach(bufnr)
   set("n", "h", api.node.navigate.parent_close, opts("Close directory"))
   set("n", "l", api.node.open.edit, opts("Open or edit"))
   set("n", "<BS>", api.tree.change_root_to_parent, opts("Change root to parent directory"))
-  set("n", "<C-h>", api.filter.dotfiles.toggle, opts("Toggle hidden files"))
-  set("n", "<C-i>", api.filter.git.ignored.toggle, opts("Toggle gitignores"))
+  set("n", "<A-h>", api.filter.dotfiles.toggle, opts("Toggle hidden files"))
+  set("n", "<A-i>", api.filter.git.ignored.toggle, opts("Toggle gitignores"))
 end
 
 return {
