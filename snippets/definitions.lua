@@ -28,3 +28,5 @@ s = ls.snippet
 sn = ls.snippet_node
 t = ls.text_node
 types = require("luasnip.util.types")
+
+ls.filetype_extend("cpp", { "c" })
