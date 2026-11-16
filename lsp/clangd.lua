@@ -63,7 +63,10 @@ end
 
 ---@type vim.lsp.Config
 return {
-  cmd = { "clangd" },
+  cmd = {
+    "clangd",
+    "--query-driver=/nix/store/*-gcc-arm-embedded-*/bin/arm-none-eabi-*,**/arm-none-eabi-*,/nix/store/*-gcc-wrapper-*/bin/*",
+  },
   filetypes = { "c", "cpp", "objc", "objcpp", "cuda" },
   root_markers = {
     ".clangd",
