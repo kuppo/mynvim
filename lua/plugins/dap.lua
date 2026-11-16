@@ -149,6 +149,45 @@ return {
       })
 
       local dap = require("dap")
+
+      local openocd_job_id = nil
+      local function start_openocd()
+        if openocd_job_id then
+          vim.fn.jobstop(openocd_job_id)
+          openocd_job_id = nil
+        end
+        openocd_job_id = vim.fn.jobstart({
+          "openocd",
+          "-f",
+          "interface/stlink-v2.cfg",
+          "-f",
+          "target/stm32f1x.cfg",
+        }, {
+          on_stderr = function(_, data)
+            for _, line in ipairs(data) do
+              -- Print errors if OpenOCD fails to connect to the ST-LINK or chip
+              if line:match("Error") then
+                vim.schedule(function()
+                  vim.notify("OpenOCD: " .. line, vim.log.levels.ERROR)
+                end)
+              end
+            end
+          end,
+        })
+        vim.wait(500)
+      end
+      local function stop_openocd()
+        if openocd_job_id then
+          vim.fn.jobstop(openocd_job_id)
+          openocd_job_id = nil
+        end
+      end
+
+      -- Automatically clean up OpenOCD when debugging ends or crashes
+      dap.listeners.before.event_terminated["openocd_cleanup"] = stop_openocd
+      dap.listeners.before.event_exited["openocd_cleanup"] = stop_openocd
+      dap.listeners.before.disconnect["openocd_cleanup"] = stop_openocd
+
       dap.adapters = {
         -- lldb-dap
         lldb = {
@@ -200,6 +239,32 @@ return {
           cwd = "${workspaceFolder}",
           stopOnEntry = false,
           args = {},
+        },
+        {
+          name = "Flash & Debug STM32 (OpenOCD + codelldb)",
+          type = "codelldb",
+          request = "launch",
+          program = function()
+            local path = vim.fn.input(
+              "Path to ELF: ",
+              vim.fn.getcwd() .. "/build/debug/bin/firmware.elf",
+              "file"
+            )
+            if path == "" then return dap.ABORT end
+
+            -- TODO: add logic to handler openocd error here
+            start_openocd()
+            return path
+          end,
+          -- targetCreateCommands = {
+          --   "target create ${program}",
+          -- },
+          processCreateCommands = {
+            "gdb-remote localhost:3333",
+            "process plugin packet monitor reset halt",
+            "process plugin packet monitor program ${workspaceFolder}/build/debug/bin/firmware.elf verify",
+            "process plugin packet monitor reset init",
+          },
         },
       }
       dap.configurations.c = dap.configurations.cpp
