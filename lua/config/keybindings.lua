@@ -81,7 +81,7 @@ map("n", "<leader>fS", "<cmd>wa ++p<cr>", { desc = "Save all buffers" })
 
 -- quit
 map("n", "<leader>qq", "<cmd>wa<cr><cmd>qa<cr>", { desc = "Quit nvim" })
-map("n", "<leader>qQ", "<cmd>qa!<cr>", { desc = "Quit nvim" })
+map("n", "<leader>qQ", "<cmd>qa!<cr>", { desc = "Quit nvim (Force)" })
 map("n", "<leader>qr", "<cmd>wa<cr><cmd>restart<cr>", { desc = "Restart" })
 map("n", "<leader>qR", "<cmd>wa<cr><cmd>restart!<cr>", { desc = "RESTART" })
 
