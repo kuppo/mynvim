@@ -5,7 +5,7 @@ return {
       [[
         MEMORY
         {
-            FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 64K
+            FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 128K
             RAM   (rwx) : ORIGIN = 0x20000000, LENGTH = 20K
         }
 
@@ -27,11 +27,23 @@ return {
                 *(.text*)
                 *(.rodata)
                 *(.rodata*)
+
+                *(.init)
+                *(.fini)
+                __preinit_array_start = .;
+                KEEP(*(.preinit_array))
+                KEEP(*(SORT(.preinit_array.*)))
+                __preinit_array_end = .;
+                __init_array_start = .;
+                KEEP(*(SORT(.init_array.*)))
+                KEEP(*(.init_array))
+                __init_array_end = .;
+                KEEP(*(.fini_array.*))
+                KEEP(*(.fini_array))
                 . = ALIGN(4);
-                _etext = .;
             } > FLASH
 
-            .data : AT (_etext)
+            .data :
             {
                 . = ALIGN(4);
                 _sdata = .;
@@ -39,9 +51,11 @@ return {
                 *(.data*)
                 . = ALIGN(4);
                 _edata = .;
-            } > RAM
+            } > RAM AT> FLASH
 
-            .bss :
+            _sidata = LOADADDR(.data);
+
+            .bss (NOLOAD) :
             {
                 . = ALIGN(4);
                 _sbss = .;
@@ -51,26 +65,6 @@ return {
                 . = ALIGN(4);
                 _ebss = .;
             } > RAM
-
-            /* C++ Global Constructors */
-            .preinit_array :
-            {
-                . = ALIGN(4);
-                __preinit_array_start = .;
-                KEEP(*(.preinit_array*))
-                __preinit_array_end = .;
-                . = ALIGN(4);
-            } > FLASH
-
-            .init_array :
-            {
-                . = ALIGN(4);
-                __init_array_start = .;
-                KEEP(*(SORT(.init_array.*)))
-                KEEP(*(.init_array))
-                __init_array_end = .;
-                . = ALIGN(4);
-            } > FLASH
         }
       ]],
       {},

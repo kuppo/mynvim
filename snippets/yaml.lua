@@ -19,8 +19,31 @@ return {
 
         ---
         CompileFlags:
-          Add: [-Wall, -Werror, -Iinclude]
-    ]],
+          Add: [
+            -Wall,
+            -Werror,
+            -Iinclude
+          ]
+
+        # For embedded
+        ---
+        CompileFlags:
+          Add: [
+            --target=thumbv7m-none-eabi,
+            -mfloat-abi=soft,
+            -ffreestanding,
+            -nostdlib,
+          ]
+
+        # For embedded C++
+        ---
+        CompileFlags:
+          Add: [
+            -fno-exceptions,
+            -fno-rtti,
+            -fno-use-cxa-atexit,
+          ]
+      ]],
       {}
     )
   ),
