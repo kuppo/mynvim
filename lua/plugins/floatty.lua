@@ -9,7 +9,7 @@ return {
         height = 1,
       },
     })
-    vim.keymap.set({ "n", "t" }, "<C-t>", function()
+    vim.keymap.set({ "n", "t" }, "<M-t>", function()
       term.toggle()
     end)
   end,

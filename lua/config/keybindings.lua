@@ -41,10 +41,10 @@ map("n", "L", "<cmd>bnext<CR>", { desc = "Next buffer" })
 map("n", "H", "<cmd>bprevious<CR>", { desc = "Previous buffer" })
 
 -- Better windows navigation
-map("n", "<C-h>", "<C-w>h", { desc = "Move to left window" })
-map("n", "<C-j>", "<C-w>j", { desc = "Move to bottom window" })
-map("n", "<C-k>", "<C-w>k", { desc = "Move to top window" })
-map("n", "<C-l>", "<C-w>l", { desc = "Move to right window" })
+-- map("n", "<C-h>", "<C-w>h", { desc = "Move to left window" })
+-- map("n", "<C-j>", "<C-w>j", { desc = "Move to bottom window" })
+-- map("n", "<C-k>", "<C-w>k", { desc = "Move to top window" })
+-- map("n", "<C-l>", "<C-w>l", { desc = "Move to right window" })
 map("n", "<leader>wd", "<cmd>clo<cr>", { desc = "Close the window" })
 
 -- Splitting & Resizing
